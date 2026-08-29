@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonda La Cuadra — Comida casera de barrio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1410;
+    --char:#100C09;
+    --bone:#F1E6D2;
+    --brick:#A83B24;
+    --brick-dark:#7E2B1A;
+    --mustard:#E3A72C;
+    --leaf:#4B6043;
+    --line: rgba(241,230,210,0.18);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Karla', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    line-height:1.05;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--mustard);
+  }
+
+  a{color:inherit;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(27,20,16,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .brand span{color:var(--mustard);}
+  nav ul{
+    display:flex; gap:28px; list-style:none;
+  }
+  nav ul a{
+    font-size:0.85rem;
+    text-decoration:none;
+    color:var(--bone);
+    opacity:0.8;
+    transition:opacity .2s;
+  }
+  nav ul a:hover{opacity:1;}
+  .nav-cta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    border:1px solid var(--mustard);
+    color:var(--mustard);
+    padding:8px 16px;
+    border-radius:2px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .menu-toggle{display:none;}
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:96px 0 88px;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(168,59,36,0.35), transparent 45%),
+      radial-gradient(circle at 8% 90%, rgba(75,96,67,0.30), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:48px;
+    align-items:center;
+  }
+  .plato-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--mustard);
+    color:var(--char);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    font-weight:600;
+    padding:8px 14px;
+    border-radius:2px;
+    transform:rotate(-2deg);
+    box-shadow:3px 4px 0 rgba(0,0,0,0.35);
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--brick);
+    -webkit-text-stroke:0.5px var(--mustard);
+  }
+  .hero p.lead{
+    max-width:46ch;
+    font-size:1.05rem;
+    opacity:0.85;
+    margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--brick);
+    color:var(--bone);
+    text-decoration:none;
+    font-weight:700;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-block;
+    box-shadow:4px 4px 0 var(--brick-dark);
+    transition:transform .15s;
+  }
+  .btn-primary:hover{transform:translate(-2px,-2px);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--bone);
+    text-decoration:none;
+    padding:14px 26px;
+    border-radius:2px;
+    display:inline-block;
+    font-weight:500;
+  }
+
+  .board{
+    position:relative;
+    background:var(--char);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:28px 26px;
+    transform:rotate(1.5deg);
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+  }
+  .board::before{
+    content:"HOY EN LA FONDA";
+    position:absolute;
+    top:-13px; left:22px;
+    background:var(--brick);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    padding:4px 10px;
+    border-radius:2px;
+  }
+  .board h3{
+    font-size:1.5rem;
+    margin:12px 0 6px;
+  }
+  .board p{
+    font-size:0.92rem;
+    opacity:0.75;
+    margin-bottom:18px;
+  }
+  .board .price{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.6rem;
+    color:var(--mustard);
+  }
+  .chalk-line{
+    border:none;
+    border-top:2px dashed var(--line);
+    margin:18px 0;
+  }
+
+  /* SECTION SHARED */
+  section{
+    padding:88px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .section-head{
+    max-width:52ch;
+    margin-bottom:52px;
+  }
+  .section-head h2{
+    font-size:clamp(1.8rem, 3.4vw, 2.4rem);
+    margin-top:10px;
+  }
+
+  /* MENU */
+  .menu-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0 56px;
+  }
+  .menu-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-item .name{
+    font-family:'Fraunces', serif;
+    font-size:1.08rem;
+    font-weight:500;
+  }
+  .menu-item .desc{
+    display:block;
+    font-size:0.82rem;
+    opacity:0.65;
+    margin-top:3px;
+    font-weight:400;
+    font-family:'Karla', sans-serif;
+  }
+  .menu-item .price{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--mustard);
+    font-size:0.95rem;
+    white-space:nowrap;
+  }
+
+  /* STORY */
+  .story-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .story-photo{
+    aspect-ratio:4/5;
+    border-radius:4px;
+    background:
+      linear-gradient(160deg, var(--brick) 0%, transparent 55%),
+      linear-gradient(340deg, var(--leaf) 0%, transparent 55%),
+      var(--char);
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .story-photo::after{
+    content:"FOTO DEL LOCAL";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    opacity:0.35;
+  }
+  .story p{opacity:0.85; margin-bottom:16px; max-width:52ch;}
+  .stat-row{
+    display:flex;
+    gap:36px;
+    margin-top:32px;
+    flex-wrap:wrap;
+  }
+  .stat b{
+    display:block;
+    font-family:'Fraunces', serif;
+    font-size:1.8rem;
+    color:var(--mustard);
+  }
+  .stat span{
+    font-size:0.78rem;
+    opacity:0.7;
+  }
+
+  /* HOURS / LOCATION */
+  .info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:32px;
+  }
+  .info-card{
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px 24px;
+    background:rgba(241,230,210,0.03);
+  }
+  .info-card h3{
+    font-size:1.1rem;
+    margin-bottom:12px;
+    color:var(--mustard);
+  }
+  .info-card p, .info-card li{
+    font-size:0.9rem;
+    opacity:0.8;
+  }
+  .info-card ul{list-style:none;}
+  .info-card li{
+    display:flex; justify-content:space-between;
+    padding:6px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .info-card li:last-child{border-bottom:none;}
+
+  /* CONTACT / FOOTER */
+  footer{
+    padding:80px 0 40px;
+    text-align:center;
+  }
+  footer h2{
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom:18px;
+  }
+  footer p{
+    opacity:0.75;
+    max-width:44ch;
+    margin:0 auto 32px;
+  }
+  .foot-bottom{
+    margin-top:60px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:0.78rem;
+    opacity:0.5;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  [data-reveal]{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  [data-reveal].is-visible{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .board{transform:none;}
+    .menu-list{grid-template-columns:1fr;}
+    .story-grid{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
+    nav ul{display:none;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--mustard);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Fonda <span>La Cuadra</span></div>
+    <ul>
+      <li><a href="#menu">Menú</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#info">Horarios</a></li>
+    </ul>
+    <a class="nav-cta" href="#reservar">Reservar mesa</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div data-reveal>
+      <div class="plato-tag">🍲 Plato del día: Sancocho de gallina</div>
+      <h1>Comida casera,<br>como en <em>casa de la abuela</em>.</h1>
+      <p class="lead">Fonda de barrio con sabores de siempre: bandeja paisa, sancocho, arepas de la casa y jugos naturales — todo hecho al momento, sin atajos.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#reservar">Reservar mesa</a>
+        <a class="btn-ghost" href="#menu">Ver el menú</a>
+      </div>
+    </div>
+    <div class="board" data-reveal>
+      <h3>Bandeja Paisa Fonda</h3>
+      <p>Frijoles, arroz, carne molida, chicharrón, chorizo, arepa, huevo frito, aguacate y plátano maduro.</p>
+      <div class="price">$28.000</div>
+      <hr class="chalk-line">
+      <p style="margin-bottom:0; opacity:0.6; font-size:0.82rem;">Incluye jugo natural del día.</p>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">El menú</span>
+      <h2>Lo que se cocina en la fonda</h2>
+    </div>
+    <div class="menu-list" data-reveal>
+      <div>
+        <div class="menu-item">
+          <div><span class="name">Bandeja Paisa</span><span class="desc">El clásico, completo y generoso</span></div>
+          <div class="price">$28.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Sancocho de gallina</span><span class="desc">Con mazorca, yuca y plátano</span></div>
+          <div class="price">$22.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Arepa 'e huevo</span><span class="desc">Frita al momento, receta de la casa</span></div>
+          <div class="price">$8.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Mazamorra con panela</span><span class="desc">Postre de la abuela</span></div>
+          <div class="price">$6.000</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-item">
+          <div><span class="name">Mondongo</span><span class="desc">Receta de fin de semana</span></div>
+          <div class="price">$24.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Pescado frito</span><span class="desc">Con patacón y ensalada</span></div>
+          <div class="price">$26.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Jugo natural</span><span class="desc">Lulo, mora, maracuyá o guanábana</span></div>
+          <div class="price">$6.000</div>
+        </div>
+        <div class="menu-item">
+          <div><span class="name">Limonada de coco</span><span class="desc">La favorita de la casa</span></div>
+          <div class="price">$8.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="historia">
+  <div class="wrap story-grid">
+    <div class="story-photo" data-reveal></div>
+    <div class="story" data-reveal>
+      <span class="eyebrow">Desde 1998</span>
+      <h2 style="margin:10px 0 18px;">Una cuadra, una fonda, una familia</h2>
+      <p>La Fonda La Cuadra empezó como el fogón de doña Rosa para los vecinos del barrio. Más de 25 años después, seguimos cocinando igual: con paciencia, con lo que llega fresco del mercado, y con las mismas recetas de familia.</p>
+      <p>Aquí no hay menú plastificado ni comida de máquina — cada plato sale de la cocina a la mesa como si fuera para un vecino más.</p>
+      <div class="stat-row">
+        <div class="stat"><b>25+</b><span>años en el barrio</span></div>
+        <div class="stat"><b>100%</b><span>recetas caseras</span></div>
+        <div class="stat"><b>0</b><span>atajos en la cocina</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="info">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Visítanos</span>
+      <h2>Horarios y ubicación</h2>
+    </div>
+    <div class="info-grid" data-reveal>
+      <div class="info-card">
+        <h3>Horario</h3>
+        <ul>
+          <li><span>Lun – Vie</span><span>11:00 – 21:00</span></li>
+          <li><span>Sáb – Dom</span><span>11:00 – 22:00</span></li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Ubicación</h3>
+        <p>Cra. 8 # 24-15, Barrio El Recreo<br>Cartagena, Bolívar</p>
+      </div>
+      <div class="info-card">
+        <h3>Contacto</h3>
+        <p>WhatsApp: +57 300 000 0000<br>Instagram: @fondalacuadra</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="reservar">
+  <div class="wrap">
+    <span class="eyebrow">Te esperamos</span>
+    <h2>Reserva tu mesa en La Cuadra</h2>
+    <p>Escríbenos por WhatsApp y te guardamos el puesto — sábados y domingos se llena rápido.</p>
+    <a class="btn-primary" href="https://wa.me/573000000000" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+    <div class="foot-bottom">© 2026 Fonda La Cuadra — Sitio de ejemplo, diseño de portafolio</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('is-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
